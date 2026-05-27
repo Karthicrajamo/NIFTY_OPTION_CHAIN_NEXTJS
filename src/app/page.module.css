@@ -1,0 +1,328 @@
+/* --- MULTI-THEME CONFIGURATION HOOK PILLARS --- */
+.darkMode {
+  --app-bg: #06090e;
+  --panel-glass: #0b111e;
+  --glass-border-line: rgba(255, 255, 255, 0.08);
+  --divider-color-muted: #1a2436;
+  --th-background-shade: #0d1627;
+  --text-primary-bright: #f1f5f9;
+  --text-secondary-read: #94a3b8;
+  --text-dimmed: #475569;
+  --itm-yellow-bg: #221b05;       /* Symmetrical Dark Mode Rich Gold Shading */
+  --otm-cell-bg: #05080e;
+  --strike-base-bg: #121926;
+  --dropdown-bg: #0f172a;
+}
+
+.lightMode {
+  --app-bg: #f8fafc;
+  --panel-glass: #ffffff;
+  --glass-border-line: #cbd5e1;
+  --divider-color-muted: #e2e8f0;
+  --th-background-shade: #f1f5f9;
+  --text-primary-bright: #0f172a;
+  --text-secondary-read: #475569;
+  --text-dimmed: #94a3b8;
+  --itm-yellow-bg: #fff2cc;       /* Symmetrical Light Mode Yellow Shading from image */
+  --otm-cell-bg: #ffffff;
+  --strike-base-bg: #f1f5f9;
+  --dropdown-bg: #ffffff;
+}
+
+:root {
+  --brand-green: #00875a;
+  --brand-green-bright: #00e676;
+  --brand-red: #de350b;
+  --brand-red-bright: #ff3d00;
+  --brand-purple: #bf5af2;
+  --brand-blue: #0a84ff;
+}
+
+.terminal {
+  background-color: var(--app-bg);
+  color: var(--text-primary-bright);
+  min-height: 100vh;
+  padding: 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel-glass);
+  border: 1px solid var(--glass-border-line);
+  backdrop-filter: blur(16px);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.metaIdentity { display: flex; flex-direction: column; gap: 0.25rem; }
+.indexTitleRow { display: flex; align-items: center; gap: 0.75rem; }
+.indexTitleRow h1 { font-size: 1.25rem; font-weight: 800; margin: 0; }
+
+.liveBadge {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--brand-green-bright);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.badgePulse {
+  width: 6px;
+  height: 6px;
+  background-color: var(--brand-green-bright);
+  border-radius: 50%;
+  animation: pulseFlash 2s infinite ease-in-out;
+}
+
+.indexPriceRow { display: flex; align-items: baseline; gap: 0.6rem; }
+.currentPrice { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.alertMarquee {
+  flex: 1;
+  margin: 0 2.5rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.scrollingTrack {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: #eab308;
+  font-weight: 600;
+  animation: tickerSlide 28s linear infinite;
+}
+
+.controlClusterRight { display: flex; align-items: center; gap: 1.5rem; }
+
+.themeToggleBtn {
+  background: var(--th-background-shade);
+  border: 1px solid var(--glass-border-line);
+  color: var(--text-primary-bright);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clockBlock { text-align: right; display: flex; flex-direction: column; }
+.timeStr { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dateStr { font-size: 0.7rem; color: var(--text-secondary-read); letter-spacing: 0.06em; font-weight: 600; }
+
+/* SUMMARY DECKS STYLINGS */
+.matrixMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.metricCard {
+  background: var(--panel-glass);
+  border: 1px solid var(--glass-border-line);
+  backdrop-filter: blur(12px);
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.metricTag { font-size: 0.7rem; color: var(--text-secondary-read); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+.metricVal { font-size: 1.5rem; font-weight: 800; margin: 0.25rem 0; font-variant-numeric: tabular-nums; }
+.metricVal small { font-size: 0.8rem; color: var(--text-dimmed); }
+.labelSubText { font-size: 0.72rem; color: var(--text-secondary-read); font-weight: 500; }
+
+/* CONTROL BAR STRIPBAR */
+.controlStrip {
+  background: var(--panel-glass);
+  border: 1px solid var(--glass-border-line);
+  padding: 0.5rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.leftFilterGroup { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.tabContainer { display: flex; gap: 0.35rem; }
+
+.stripTab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary-read);
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.stripTab:hover { color: var(--text-primary-bright); background: rgba(0,0,0,0.03); }
+.activeStripTab { background: var(--brand-blue) !important; color: #fff !important; font-weight: 700; }
+
+/* DYNAMIC DROPDOWN COMPONENT LAYOUTS */
+.expirySelectorContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdownLabelText {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary-read);
+}
+
+.expirySelectDropdown {
+  background-color: var(--dropdown-bg);
+  color: var(--text-primary-bright);
+  border: 1px solid var(--glass-border-line);
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  min-width: 140px;
+}
+.expirySelectDropdown:focus { border-color: var(--brand-blue); }
+
+.actionCluster { display: flex; align-items: center; gap: 0.75rem; }
+
+.refreshButton {
+  background: var(--brand-blue); color: #ffffff; border: 1px solid transparent;
+  padding: 0.45rem 1rem; font-size: 0.8rem; font-weight: 700; border-radius: 6px; cursor: pointer;
+}
+.refreshButton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.modalAnchorBtn {
+  background: transparent; border: none; color: var(--brand-blue); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0 0.5rem;
+}
+.modalAnchorBtn:hover { text-decoration: underline; }
+
+.errorBannerRow {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* --- GRID MATRICES STRUCTURE TABLES --- */
+.tableViewport {
+  overflow-x: auto;
+  border: 1px solid var(--divider-color-muted);
+  border-radius: 10px;
+  background: var(--panel-glass);
+}
+
+.optionGridTable { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: right; }
+
+.superGroupingHeaders th { padding: 0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; }
+.ceHeadingGroup { background: rgba(0, 135, 90, 0.08); color: var(--brand-green); text-align: center; border-right: 1px solid var(--divider-color-muted); }
+.peHeadingGroup { background: rgba(222, 53, 11, 0.08); color: var(--brand-red); text-align: center; border-left: 1px solid var(--divider-color-muted); }
+.strikeHeadingGroup { background: rgba(191, 90, 242, 0.1); color: var(--brand-purple); text-align: center; font-weight: 900; }
+
+.metricColumnHeaderTier th {
+  background: var(--th-background-shade);
+  padding: 0.75rem 0.6rem;
+  color: var(--text-primary-bright);
+  font-weight: 700;
+  border-bottom: 1px solid var(--divider-color-muted);
+  border-right: 1px solid var(--divider-color-muted);
+}
+
+.optionGridTable th.strikeMiddleFixedColumnHeading {
+  text-align: center; background: var(--divider-color-muted); color: var(--text-primary-bright); font-weight: 800; min-width: 95px; border-right: 1px solid var(--divider-color-muted);
+}
+
+.cellHeaderLayout { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem; }
+.optionGridTable th.strikeMiddleFixedColumnHeading .cellHeaderLayout { justify-content: center; }
+.tooltipLabelAbbreviation { border-bottom: 1px dotted var(--text-secondary-read); cursor: help; }
+
+.thSortableCell { cursor: grab; user-select: none; }
+.actionColumnHoverContainer { display: flex; align-items: center; gap: 0.2rem; opacity: 0; transition: opacity 0.15s ease; }
+.thSortableCell:hover .actionColumnHoverContainer { opacity: 1; }
+.gripIconGraphic { font-size: 0.65rem; color: var(--text-dimmed); }
+
+.columnFilterKillButton {
+  background: none; border: none; color: var(--brand-red); font-size: 0.95rem; line-height: 1; cursor: pointer; padding: 0; font-weight: bold;
+}
+
+.gridRowHoverAction:hover td { background-color: var(--th-background-shade) !important; }
+
+.optionGridTable td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--divider-color-muted);
+  border-right: 1px solid var(--divider-color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cellOutOfTheMoney {
+  background-color: var(--otm-cell-bg);
+  color: var(--text-primary-bright);
+}
+
+/* Symmetrical high contrast cell shading logic */
+.cellInTheMoneyCE { background-color: var(--itm-yellow-bg); color: var(--text-primary-bright); }
+.cellInTheMoneyPE { background-color: var(--itm-yellow-bg); color: var(--text-primary-bright); }
+
+.centerStrikeStandard { background-color: var(--strike-base-bg); text-align: center !important; font-weight: 700; color: var(--text-primary-bright); border-right: 1px solid var(--divider-color-muted); }
+.centerStrikeAtm { background-color: rgba(10, 132, 255, 0.15); text-align: center !important; font-weight: 800; color: var(--brand-blue); border: 1px solid var(--brand-blue) !important; }
+.centerStrikeResistance { background-color: rgba(255, 61, 0, 0.15); text-align: center !important; font-weight: 800; color: var(--brand-red-bright); border: 1px solid var(--brand-red-bright) !important; }
+.centerStrikeSupport { background-color: rgba(0, 230, 118, 0.15); text-align: center !important; font-weight: 800; color: var(--brand-green-bright); border: 1px solid var(--brand-green-bright) !important; }
+
+.strikeLayoutWrap { display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-weight: 700; }
+.atmIndicatorTagBadge { font-size: 0.55rem; background: var(--brand-blue); color: #fff; padding: 0.05rem 0.25rem; border-radius: 4px; font-weight: 900; }
+
+.priceHighlight { color: var(--text-primary-bright); font-weight: 600; }
+.momentumHighlight { color: #f59e0b; font-weight: 600; }
+
+.posText { color: #10b981 !important; font-weight: 600; }
+.negText { color: #ef4444 !important; font-weight: 600; }
+.na { color: var(--text-dimmed); }
+.dropTargetState { border-left: 2px dashed var(--brand-blue) !important; background-color: rgba(10,132,255,0.06) !important; }
+
+/* MODAL SELECTION FLOATING ARCHITECTURE */
+.modalOverlayBox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(2, 4, 8, 0.5); display: flex; align-items: center; justify-content: center; z-index: 3000; backdrop-filter: blur(4px); }
+.modalContentWindow { background: var(--panel-glass); width: 95%; max-width: 740px; max-height: 80vh; border-radius: 12px; border: 1px solid var(--glass-border-line); box-shadow: 0 24px 48px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
+.modalHeaderTitleRow { padding: 1.25rem; border-bottom: 1px solid var(--divider-color-muted); display: flex; justify-content: space-between; align-items: center; }
+.modalHeaderTitleRow h2 { font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text-primary-bright); }
+.closeModalDismissCross { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-secondary-read); }
+
+.modalSystemQuickToolbar { background: var(--th-background-shade); padding: 0.6rem 1.25rem; border-bottom: 1px solid var(--divider-color-muted); display: flex; gap: 0.6rem; }
+.quickActionBtnLink { background: var(--panel-glass); border: 1px solid var(--glass-border-line); color: var(--text-primary-bright); padding: 0.3rem 0.6rem; font-size: 0.75rem; font-weight: 600; border-radius: 4px; cursor: pointer; }
+
+.modalSplitSelectionContainerBody { padding: 1.5rem; overflow-y: auto; display: flex; gap: 2rem; }
+.splitBoxSelectionGroupColumn { flex: 1; }
+.splitBoxSelectionGroupColumn h3 { font-size: 0.82rem; margin: 0 0 1rem 0; color: var(--text-secondary-read); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--divider-color-muted); padding-bottom: 0.4rem; }
+
+.checkboxScrollableListStack { display: flex; flex-direction: column; gap: 0.4rem; max-height: 38vh; overflow-y: auto; padding-right: 0.5rem; }
+.modalCheckboxLayoutRowItem { display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; cursor: pointer; padding: 0.45rem; border-radius: 6px; border: 1px solid transparent; }
+.modalCheckboxLayoutRowItem:hover { background: var(--th-background-shade); border-color: var(--divider-color-muted); }
+
+.modalBottomFooterActionContainer { padding: 1.25rem; border-top: 1px solid var(--divider-color-muted); display: flex; justify-content: flex-end; background: var(--th-background-shade); }
+.modalSaveMatrixButtonCommitChanges { background: var(--brand-blue); color: #fff; border: none; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+
+.codeText { font-family: monospace; font-size: 0.75rem; color: var(--text-secondary-read); }
+
+@keyframes pulseFlash { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes tickerSlide { 0% { transform: translate3d(50%, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
